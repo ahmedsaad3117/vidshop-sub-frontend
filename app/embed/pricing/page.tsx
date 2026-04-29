@@ -59,11 +59,11 @@ function EmbedContent() {
   const generateFeatures = (tier: SubscriptionTier): string[] => {
     const features: string[] = [];
 
-    // Video quota
-    if (tier.videosPerMonth === -1) {
-      features.push('Unlimited videos/month');
+    // Token allocation
+    if (tier.tokenAllocation === -1) {
+      features.push('Unlimited monthly tokens');
     } else {
-      features.push(`${tier.videosPerMonth} videos/month`);
+      features.push(`${Number(tier.tokenAllocation).toLocaleString()} tokens/month`);
     }
 
     // Templates
@@ -183,7 +183,7 @@ function EmbedContent() {
               <tr className={`border-b-2 ${isDark ? 'border-slate-700' : 'border-slate-200'}`}>
                 <th className="p-4 text-left">Plan</th>
                 <th className="p-4 text-left">Price</th>
-                <th className="p-4 text-left">Videos/Month</th>
+                <th className="p-4 text-left">Tokens/Month</th>
                 <th className="p-4 text-left">Features</th>
                 <th className="p-4"></th>
               </tr>
@@ -196,7 +196,7 @@ function EmbedContent() {
                     {Number(tier.price) === 0 ? 'Free' : `$${parseFloat(tier.price).toFixed(0)}/month`}
                   </td>
                   <td className="p-4">
-                    {tier.videosPerMonth === -1 ? 'Unlimited' : tier.videosPerMonth}
+                    {tier.tokenAllocation === -1 ? 'Unlimited' : tier.tokenAllocation.toLocaleString()}
                   </td>
                   <td className="p-4">
                     <div className="flex flex-wrap gap-1">
@@ -244,7 +244,7 @@ function EmbedContent() {
                 <div>
                   <h3 className={`font-semibold ${textClass}`}>{tier.displayName}</h3>
                   <p className={`text-sm ${mutedClass}`}>
-                    {tier.videosPerMonth === -1 ? 'Unlimited' : `${tier.videosPerMonth} videos`} • 
+                    {tier.tokenAllocation === -1 ? 'Unlimited tokens' : `${tier.tokenAllocation.toLocaleString()} tokens`} • 
                     {tier.hasCustomPrompts ? ' Custom prompts' : ' Standard prompts'}
                   </p>
                 </div>

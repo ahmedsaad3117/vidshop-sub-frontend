@@ -100,7 +100,7 @@ export default function SubscriptionPage() {
     openModal({
       title: isUpgrade ? `Upgrade to ${tier.displayName}?` : `Downgrade to ${tier.displayName}?`,
       message: isUpgrade
-        ? `You'll be upgraded immediately to ${tier.displayName}. Your new limit will be ${tier.videosPerMonth === -1 ? 'Unlimited' : tier.videosPerMonth} videos/month.`
+        ? `You'll be upgraded immediately to ${tier.displayName}. Your balance will be topped up with ${tier.tokenAllocation === -1 ? 'unlimited' : tier.tokenAllocation.toLocaleString()} tokens.`
         : `Your plan will be changed to ${tier.displayName} at the end of your current billing period (${new Date(subscription.currentPeriodEnd).toLocaleDateString()}).`,
       confirmText: isUpgrade ? 'Upgrade' : 'Schedule Downgrade',
       action: async () => {
@@ -202,13 +202,13 @@ export default function SubscriptionPage() {
       <section className="rounded-xl bg-white p-6 shadow-sm">
         <h2 className="text-xl font-semibold text-slate-900">Usage Summary</h2>
         <div className="mt-3 space-y-2 text-sm text-slate-700">
-          <p>
-            Videos generated this period: {usage?.videosGenerated ?? 0} / {usage?.videosLimit ?? '-'}
-          </p>
+          <p>Current token balance: <strong>{usage?.tokenBalance === -1 ? 'Unlimited' : (usage?.tokenBalance ?? 0).toLocaleString()}</strong></p>
+          <p>Monthly allocation: <strong>{subscription?.tier?.tokenAllocation === -1 ? 'Unlimited' : (subscription?.tier?.tokenAllocation ?? 0).toLocaleString()}</strong></p>
+          <p>Videos generated this period: {usage?.videosGenerated ?? 0}</p>
           <div className="h-2 rounded-full bg-slate-200">
             <div
               className="h-2 rounded-full bg-blue-600"
-              style={{ width: `${Math.min(100, usage?.videosLimit > 0 ? (usage.videosGenerated / usage.videosLimit) * 100 : 0)}%` }}
+              style={{ width: `${Math.min(100, usage?.tokenAllocation > 0 ? ((usage?.tokenAllocation - Math.max(usage?.tokenBalance ?? 0, 0)) / usage.tokenAllocation) * 100 : 0)}%` }}
             />
           </div>
           <p>Days remaining: {usage ? Math.max(0, Math.ceil((new Date(usage.billingPeriodEnd).getTime() - Date.now()) / (1000 * 60 * 60 * 24))) : '-'}</p>

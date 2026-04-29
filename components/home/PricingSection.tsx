@@ -73,11 +73,11 @@ export function PricingSection() {
   const generateFeatures = (tier: any): string[] => {
     const features: string[] = [];
 
-    // Video quota
-    if (tier.videosPerMonth === -1) {
-      features.push('Unlimited video generations');
+    // Token allocation
+    if (tier.tokenAllocation === -1) {
+      features.push('Unlimited monthly tokens');
     } else {
-      features.push(`${tier.videosPerMonth} videos per month`);
+      features.push(`${Number(tier.tokenAllocation).toLocaleString()} tokens per month`);
     }
 
     // Template access

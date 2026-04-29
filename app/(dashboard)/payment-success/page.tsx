@@ -53,8 +53,8 @@ export default function PaymentSuccessPage() {
 
   const tierName = subscription?.tier?.name || 'Unknown';
   const tierPrice = subscription?.tier?.price ? `$${subscription.tier.price}/month` : 'Free';
-  const videosPerMonth = subscription?.tier?.videosPerMonth || 0;
-  const textsPerMonth = subscription?.tier?.textsPerMonth || 0;
+  const tokenAllocation = subscription?.tier?.tokenAllocation ?? 0;
+  const tokenBalance = user?.tokenBalance ?? 0;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
@@ -92,24 +92,22 @@ export default function PaymentSuccessPage() {
                 </div>
               </div>
 
-              {/* Quotas */}
+              {/* Token Allocation */}
               <div className="border-t border-slate-200 pt-4">
                 <div className="flex items-center gap-3 mb-2">
                   <Package className="h-5 w-5 text-blue-600" />
-                  <span className="font-medium text-slate-700">Monthly Quotas</span>
+                  <span className="font-medium text-slate-700">Monthly Tokens</span>
                 </div>
                 <div className="ml-8 space-y-1 text-sm text-slate-600">
                   <div className="flex justify-between">
-                    <span>Videos:</span>
+                    <span>Allocation:</span>
                     <span className="font-medium text-slate-900">
-                      {videosPerMonth === -1 ? 'Unlimited' : videosPerMonth}
+                      {tokenAllocation === -1 ? 'Unlimited' : tokenAllocation.toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Text Generations:</span>
-                    <span className="font-medium text-slate-900">
-                      {textsPerMonth === -1 ? 'Unlimited' : textsPerMonth}
-                    </span>
+                    <span>Current Balance:</span>
+                    <span className="font-medium text-slate-900">{tokenBalance === -1 ? 'Unlimited' : tokenBalance.toLocaleString()}</span>
                   </div>
                 </div>
               </div>

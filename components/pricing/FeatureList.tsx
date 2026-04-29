@@ -17,7 +17,9 @@ export function FeatureList({ tier }: { tier: SubscriptionTier }) {
       <FeatureItem enabled={tier.hasCustomPrompts} text="Custom prompts" />
       <FeatureItem enabled={tier.hasPriorityProcessing} text="Priority processing" />
       <li className="text-sm text-slate-700">
-        {tier.videosPerMonth === -1 ? 'Unlimited videos/month' : `${tier.videosPerMonth} videos/month`}
+        {tier.tokenAllocation === -1
+          ? 'Unlimited monthly tokens'
+          : `${tier.tokenAllocation.toLocaleString()} tokens/month`}
       </li>
     </ul>
   );

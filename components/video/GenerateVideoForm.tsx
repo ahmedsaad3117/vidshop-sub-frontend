@@ -28,6 +28,8 @@ export function GenerateVideoForm() {
     productTitle: '',
     productDescription: '',
     productImageUrl: '',
+    imageFile: null as File | null,
+    imageInputMode: 'url' as 'url' | 'upload',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
@@ -37,9 +39,7 @@ export function GenerateVideoForm() {
   const [selectionNotice, setSelectionNotice] = useState('');
   const searchParams = useSearchParams();
 
-  const canUseCustomPrompts = useMemo(() => {
-    return tierName === 'pro' || tierName === 'enterprise';
-  }, [tierName]);
+  const canUseCustomPrompts = useMemo(() => true, []);
 
   const canAccessPremium = useMemo(() => {
     return tierName !== 'free';
@@ -66,9 +66,11 @@ export function GenerateVideoForm() {
     if (!title && !description && !imageUrl) return;
 
     setValues((prev) => ({
+      ...prev,
       productTitle: title ?? prev.productTitle,
       productDescription: description ?? prev.productDescription,
       productImageUrl: imageUrl ?? prev.productImageUrl,
+      imageInputMode: imageUrl ? 'url' : prev.imageInputMode,
     }));
   }, [searchParams]);
 
@@ -91,13 +93,17 @@ export function GenerateVideoForm() {
     const nextErrors: Record<string, string> = {};
     if (!values.productTitle.trim()) nextErrors.productTitle = 'Title is required';
     if (!values.productDescription.trim()) nextErrors.productDescription = 'Description is required';
-    if (!/^https?:\/\//.test(values.productImageUrl)) nextErrors.productImageUrl = 'Valid image URL is required';
+    if (values.imageInputMode === 'url' && !/^https:\/\//.test(values.productImageUrl)) {
+      nextErrors.productImageUrl = 'Runway requires an HTTPS image URL';
+    }
+    if (values.imageInputMode === 'upload' && !values.imageFile) {
+      nextErrors.productImageFile = 'Upload an image file';
+    }
 
     if (mode === 'template' && !selectedTemplateId) {
       nextErrors.template = 'Please select a template';
     }
     if (mode === 'custom') {
-      if (!canUseCustomPrompts) nextErrors.customPrompt = 'Upgrade to use custom prompts';
       if (!customPrompt.trim()) nextErrors.customPrompt = 'Custom prompt is required';
     }
 
@@ -114,8 +120,15 @@ export function GenerateVideoForm() {
       const payload: any = {
         productTitle: values.productTitle,
         productDescription: values.productDescription,
-        productImageUrl: values.productImageUrl,
       };
+
+      if (values.imageInputMode === 'url') {
+        payload.productImageUrl = values.productImageUrl;
+      }
+
+      if (values.imageInputMode === 'upload' && values.imageFile) {
+        payload.imageFile = values.imageFile;
+      }
 
       if (mode === 'template') payload.templateId = selectedTemplateId;
       if (mode === 'custom') payload.customPrompt = customPrompt;
@@ -186,6 +199,7 @@ export function GenerateVideoForm() {
         <div className="space-y-1 text-sm text-slate-600">
           <p><strong>Title:</strong> {values.productTitle || '-'}</p>
           <p><strong>Description:</strong> {values.productDescription || '-'}</p>
+          <p><strong>Image Source:</strong> {values.imageInputMode === 'upload' ? values.imageFile?.name || '-' : values.productImageUrl || '-'}</p>
           <p><strong>Mode:</strong> {mode === 'template' ? 'Template' : 'Custom Prompt'}</p>
           {mode === 'template' ? <p><strong>Template:</strong> {selectedTemplateId || '-'}</p> : null}
         </div>

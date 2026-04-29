@@ -11,22 +11,22 @@ export function StatsOverview({ stats }: { stats: UsageStats }) {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
       <Card>
-        <p className="text-sm text-slate-500">Videos This Month</p>
+        <p className="text-sm text-slate-500">Token Balance</p>
         <p className="mt-1 text-2xl font-semibold text-slate-900">
-          {stats.currentPeriod.videosGenerated} / {stats.currentPeriod.videosLimit === -1 ? '∞' : stats.currentPeriod.videosLimit}
+          {stats.currentPeriod.tokenBalance === -1 ? '∞' : stats.currentPeriod.tokenBalance}
         </p>
         <div className="mt-3">
-          <UsageProgressBar used={stats.currentPeriod.videosGenerated} limit={stats.currentPeriod.videosLimit} />
+          <UsageProgressBar used={stats.currentPeriod.tokensUsed} limit={stats.currentPeriod.tokenAllocation} />
         </div>
       </Card>
       
       <Card>
-        <p className="text-sm text-slate-500">Texts This Month</p>
+        <p className="text-sm text-slate-500">Tokens Used This Period</p>
         <p className="mt-1 text-2xl font-semibold text-slate-900">
-          {stats.currentPeriod.textsGenerated} / {stats.currentPeriod.textsLimit === -1 ? '∞' : stats.currentPeriod.textsLimit}
+          {stats.currentPeriod.tokensUsed} / {stats.currentPeriod.tokenAllocation === -1 ? '∞' : stats.currentPeriod.tokenAllocation}
         </p>
         <div className="mt-3">
-          <UsageProgressBar used={stats.currentPeriod.textsGenerated} limit={stats.currentPeriod.textsLimit} />
+          <UsageProgressBar used={stats.currentPeriod.tokensUsed} limit={stats.currentPeriod.tokenAllocation} />
         </div>
       </Card>
 

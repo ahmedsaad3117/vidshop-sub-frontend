@@ -12,7 +12,7 @@ export function UsageProgressBar({ used, limit }: { used: number; limit: number 
 
   return (
     <div>
-      <p className="mb-2 text-sm text-slate-600">{used} of {limit} videos used this month</p>
+      <p className="mb-2 text-sm text-slate-600">{used} of {limit} used this period</p>
       <div className="h-2 rounded-full bg-slate-200">
         <div className={`h-2 rounded-full ${color}`} style={{ width: `${pct}%` }} />
       </div>

@@ -5,6 +5,7 @@ export interface User {
   lastName: string | null;
   companyName: string | null;
   websiteUrl: string;
+  tokenBalance: number;
   isAdmin?: boolean;
 }
 
@@ -23,6 +24,7 @@ export interface SubscriptionTier {
   freemiusPricingId?: string | null;
   videosPerMonth: number;
   textsPerMonth: number;
+  tokenAllocation: number;
   hasAllTemplates: boolean;
   hasCustomPrompts: boolean;
   hasPriorityProcessing: boolean;
@@ -47,6 +49,10 @@ export interface Subscription {
 
 export interface UsageStats {
   currentPeriod: {
+    tokenBalance: number;
+    tokenAllocation: number;
+    tokensUsed: number;
+    tokenPercentUsed: number;
     videosGenerated: number;
     videosLimit: number;
     videosRemaining: number;
